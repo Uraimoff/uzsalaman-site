@@ -115,6 +115,7 @@ dialog .ph-in input{border:0;background:transparent;border-radius:0;letter-spaci
 <section id="aloqa"><h2 data-i="ctT"></h2><div class="ct">
 <a href="tel:+998907774777"><small data-i="ph"></small><b>+998 90 777-47-77</b></a>
 <a href="tel:+998902770585"><small data-i="ph"></small><b>+998 90 277-05-85</b></a>
+<a id="ctg" href="#" target="_blank" rel="noopener" hidden><small>Telegram</small><b id="ctgb"></b></a>
 <a href="mailto:uzsalaman@mail.ru"><small>Email</small><b>uzsalaman@mail.ru</b></a>
 <a href="https://maps.google.com/?q=Fargona+B.Marg'iloniy+62" target="_blank" rel="noopener"><small data-i="ad"></small><b data-i="adv"></b></a></div></section>
 </div></main>
@@ -123,7 +124,7 @@ dialog .ph-in input{border:0;background:transparent;border-radius:0;letter-spaci
 <div class="bar"><div class="row"><a class="btn o" href="tel:+998907774777" data-i="call"></a><a class="btn tg" href="#" data-i="order"></a></div></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-var BOT="",ADM="tg://user?id=1407681513",SB_URL="https://bqweaxsomfxpkqzsxqdk.supabase.co",SB_KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz",PR=[]; // BotFather'dagi bot username
+var BOT="",ADM="",PH1="+998907774777",PH2="+998902770585",SB_URL="https://bqweaxsomfxpkqzsxqdk.supabase.co",SB_KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz",PR=[]; // BotFather'dagi bot username
 var D={
 uz:{h1:"Farg'onada tikilgan poyabzal",lead:"Erkaklar, ayollar, bolalar va ish poyabzali. Dona yoki ulgurji, butun O'zbekistonga yetkazamiz.",order:"Telegramda buyurtma",cat:"Katalog",catT:"Katalog",all:"Hammasi",m:"Erkaklar",w:"Ayollar",k:"Bolalar",wk:"Ish poyabzali",cur:"so'm",ask:"Narxini so'rash",sz:"O'lchamlar so'rov bo'yicha",
 t1:"1995-yildan",t1d:"O'zbekiston–Germaniya qo'shma korxonasi",t2:"Yiliga 250 000 juft",t2d:"Ishlab chiqarish quvvati",t3:"Tabiiy charm",t3d:"DOW Europe poliuretan tagcharm",t4:"ISO 9001",t4d:"2019-yilda sertifikatlangan",
@@ -150,7 +151,7 @@ var im=x.image_path?'<img loading="lazy" alt="" src="'+SB_URL+"/storage/v1/objec
 var nm=x["name_"+L]||x.name_uz,pr=x.price?Number(x.price).toLocaleString("ru-RU")+" "+t("cur"):t("sz");
 d.innerHTML='<div class="im">'+im+'</div><div class="t"><b></b><span>'+pr+'</span><a class="tg" href="#">'+t("ask")+" →</a></div>";d.querySelector("b").textContent=nm;if(ORDERS&&x.id){var ob=d.querySelector(".tg");ob.className="ob";ob.textContent=t("ord")+" →";ob.onclick=function(e){e.preventDefault();openOrder(x)}}g.appendChild(d)});upd();
 var rg=document.getElementById("regs");rg.innerHTML="";t("regs").forEach(function(n){var e=document.createElement("span");e.textContent=n;rg.appendChild(e)});
-document.querySelectorAll(".tg").forEach(function(a){if(MINI&&a.dataset.i==="order"){a.style.display="none";return}if(ADM){a.href=ADM;a.removeAttribute("target")}else{a.href="tel:+998907774777";a.removeAttribute("target");if(a.closest(".bar")){a.style.display="none";var cb=document.querySelector(".bar a[href^=tel]");if(cb)cb.classList.remove("o")}else if(a.classList.contains("btn")){a.textContent=t("call")}else{a.textContent=t("ask")+" →"}}})}
+document.querySelectorAll(".tg").forEach(function(a){if(MINI&&a.dataset.i==="order"){a.style.display="none";return}if(ADM){a.href=ADM;a.removeAttribute("target")}else{a.href="tel:"+PH1;a.removeAttribute("target");if(a.closest(".bar")){a.style.display="none";var cb=document.querySelector(".bar a[href^=tel]");if(cb)cb.classList.remove("o")}else if(a.classList.contains("btn")){a.textContent=t("call")}else{a.textContent=t("ask")+" →"}}})}
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){L=b.dataset.l;try{localStorage.setItem("l",L)}catch(e){}render()}});
 render();
 if(SB_URL)fetch(SB_URL+"/rest/v1/products?select=*&active=eq.true&order=sort.asc,created_at.desc",{headers:{apikey:SB_KEY}}).then(function(r){return r.json()}).then(function(d){if(Array.isArray(d)&&d.length){PR=d;render()}}).catch(function(){});
@@ -199,4 +200,11 @@ document.getElementById("acc").onclick=function(){USER?openAcc():openAuth("login
 upd();try{if(Object.keys(localStorage).some(function(k){return/^sb-.*-auth-token$/.test(k)}))sbc()}catch(e){}
 
 try{var TW=window.Telegram&&Telegram.WebApp;if(TW&&TW.initData){MINI=true;ORDERS=true;TW.ready();TW.expand();sbc().then(function(c){return fetch(SB_URL+"/functions/v1/bot/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({initData:TW.initData})}).then(function(r){return r.json()}).then(function(j){if(j.access_token)return c.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token})})}).then(function(){if(typeof render==="function")render()})}}catch(e){}
+
+function fp(p){var d=String(p).replace(/\D/g,"");return d.length===12?"+"+d.slice(0,3)+" "+d.slice(3,5)+" "+d.slice(5,8)+"-"+d.slice(8,10)+"-"+d.slice(10):p}
+function applyS(m){if(m.phone1)PH1=m.phone1.replace(/[^\d+]/g,"");if(m.phone2!==undefined)PH2=(m.phone2||"").replace(/[^\d+]/g,"");var tg=(m.tg_username||"").trim();ADM=tg?"https://t.me/"+tg:"";
+var tl=document.querySelectorAll('#aloqa .ct a[href^="tel:"]');if(tl[0]){tl[0].href="tel:"+PH1;tl[0].querySelector("b").textContent=fp(PH1)}if(tl[1]){if(PH2){tl[1].href="tel:"+PH2;tl[1].querySelector("b").textContent=fp(PH2)}else tl[1].hidden=true}
+document.querySelectorAll(".tel,.bar a.btn.o").forEach(function(a){a.href="tel:"+PH1;if(a.classList.contains("tel"))a.textContent=fp(PH1)});
+var g=document.getElementById("ctg");if(tg){g.hidden=false;g.href=ADM;document.getElementById("ctgb").textContent="@"+tg}else g.hidden=true;render()}
+try{fetch(SB_URL+"/rest/v1/site_settings?select=*",{headers:{apikey:SB_KEY}}).then(function(r){return r.json()}).then(function(d){if(!Array.isArray(d))return;var m={};d.forEach(function(x){m[x.key]=x.value});applyS(m)})}catch(e){}
 </script></body></html>
