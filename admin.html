@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark">
+<title>Uzsalaman — Admin</title><meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#fff;--s:#f3f3f1;--ink:#111;--mute:#6a6a66;--line:#e6e6e2;--acc:#ff5a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0d;--s:#1a1a19;--ink:#f4f4f2;--mute:#9a9a95;--line:#2a2a28}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.w{max-width:900px;margin:0 auto;padding:18px}h1{font-size:22px;margin:0 0 16px}
+input,select,button{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--s);color:var(--ink);width:100%}
+button{cursor:pointer;width:auto;font-weight:700}.pr{background:var(--acc);color:#fff;border:0}
+form{display:grid;gap:10px;background:var(--s);padding:16px;border-radius:16px;margin-bottom:20px}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.it{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.it img,.it i{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--s);flex:none}.it div{flex:1;min-width:0}.it small{color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center}#msg{color:var(--acc);min-height:22px}
+</style></head><body><div class="w">
+<div class="top"><h1>Uzsalaman — Admin</h1><button id="out" hidden>Chiqish</button></div><div id="msg" role="status"></div>
+<form id="lg"><label>Email<input id="em" type="email" autocomplete="username" required></label>
+<label>Parol<input id="pw" type="password" autocomplete="current-password" required></label><button class="pr">Kirish</button></form>
+<div id="app" hidden>
+<form id="f"><input type="hidden" id="id">
+<div class="g"><label>Yo'nalish<select id="c"><option value="m">Erkaklar</option><option value="w">Ayollar</option><option value="k">Bolalar</option><option value="wk">Ish poyabzali</option></select></label>
+<label>Narx (so'm, bo'sh = "so'rash")<input id="pr" type="number" min="0"></label>
+<label>O'lchamlar<input id="sz" placeholder="36-45"></label>
+<label>Tartib raqami<input id="so" type="number" value="0"></label></div>
+<div class="g"><label>Nomi (UZ) *<input id="nu" required></label><label>Название (RU)<input id="nr"></label><label>Name (EN)<input id="ne"></label></div>
+<label>Rasm<input id="im" type="file" accept="image/*"></label>
+<label style="display:flex;gap:8px;align-items:center"><input id="ac" type="checkbox" checked style="width:auto">Saytda ko'rinsin</label>
+<div class="top"><button class="pr">Saqlash</button><button type="button" id="cl">Tozalash</button></div></form>
+<div id="ls"></div></div></div>
+<script>
+var URL_="https://bqweaxsomfxpkqzsxqdk.supabase.co",KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz"; // Supabase > Project Settings > API
+var sb=supabase.createClient(URL_,KEY),$=function(i){return document.getElementById(i)},ITEMS=[];
+function say(t){$("msg").textContent=t||""}
+function img(p){return p?URL_+"/storage/v1/object/public/products/"+p:""}
+async function show(){var s=(await sb.auth.getSession()).data.session;$("lg").hidden=!!s;$("app").hidden=!s;$("out").hidden=!s;if(s)load()}
+async function load(){var r=await sb.from("products").select("*").order("sort").order("created_at",{ascending:false});if(r.error)return say(r.error.message);ITEMS=r.data;
+$("ls").innerHTML=ITEMS.map(function(p){return '<div class="it">'+(p.image_path?'<img src="'+img(p.image_path)+'" alt="">':'<i></i>')+'<div><b>'+esc(p.name_uz)+'</b><br><small>'+p.category+' · '+(p.price?p.price+" so'm":"narx yo'q")+(p.active?"":" · yashirin")+'</small></div><button data-e="'+p.id+'">Tahrir</button><button data-d="'+p.id+'">O\'chirish</button></div>'}).join("")||"Hali mahsulot yo'q."}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("lg").onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value});say(r.error?"Email yoki parol noto'g'ri":"");show()};
+$("out").onclick=async function(){await sb.auth.signOut();show()};
+function clear(){$("f").reset();$("id").value="";$("ac").checked=true}$("cl").onclick=clear;
+$("f").onsubmit=async function(e){e.preventDefault();say("Saqlanmoqda...");var old=ITEMS.find(function(p){return p.id===$("id").value}),path=old?old.image_path:null,f=$("im").files[0];
+if(f){var n=Date.now()+"-"+f.name.replace(/[^\w.]/g,"_"),u=await sb.storage.from("products").upload(n,f);if(u.error)return say(u.error.message);path=n}
+var row={category:$("c").value,price:$("pr").value?+$("pr").value:null,sizes:$("sz").value||null,sort:+$("so").value||0,name_uz:$("nu").value,name_ru:$("nr").value||null,name_en:$("ne").value||null,active:$("ac").checked,image_path:path};
+var r=old?await sb.from("products").update(row).eq("id",old.id):await sb.from("products").insert(row);
+if(r.error)return say(r.error.message);say("Saqlandi");clear();load()};
+$("ls").onclick=async function(e){var d=e.target.dataset;if(d.d&&confirm("O'chirilsinmi?")){await sb.from("products").delete().eq("id",d.d);load()}
+if(d.e){var p=ITEMS.find(function(x){return x.id===d.e});$("id").value=p.id;$("c").value=p.category;$("pr").value=p.price||"";$("sz").value=p.sizes||"";$("so").value=p.sort;$("nu").value=p.name_uz;$("nr").value=p.name_ru||"";$("ne").value=p.name_en||"";$("ac").checked=p.active;scrollTo(0,0)}};
+show();
+</script></body></html>
