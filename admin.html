@@ -15,11 +15,13 @@ label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 .it{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
 .it img,.it i{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--s);flex:none}.it div{flex:1;min-width:0}.it small{color:var(--mute)}
 .top{display:flex;justify-content:space-between;align-items:center}#msg{color:var(--acc);min-height:22px}
-.pi{width:120px;padding:8px 10px}.it button{padding:9px 12px}.cat{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);margin-right:6px}.ed{background:var(--s);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}#pv{max-width:140px;border-radius:10px;display:block}.ok{color:#2e9e5b}@media(max-width:640px){.it{flex-wrap:wrap}.it div{flex-basis:calc(100% - 70px)}.pi{width:100%;flex:1}}</style></head><body><div class="w">
+.pi{width:120px;padding:8px 10px}.it button{padding:9px 12px}.cat{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);margin-right:6px}.ed{background:var(--s);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}#pv{max-width:140px;border-radius:10px;display:block}.ok{color:#2e9e5b}@media(max-width:640px){.it{flex-wrap:wrap}.it div{flex-basis:calc(100% - 70px)}.pi{width:100%;flex:1}}.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.oc2{background:var(--s);border-radius:14px;padding:14px;display:grid;gap:10px;margin-bottom:10px;overflow-wrap:anywhere}.g2{display:grid;gap:8px;grid-template-columns:1fr 1fr}.oc2 a{color:var(--acc)}</style></head><body><div class="w">
 <div class="top"><h1>Uzsalaman — Admin</h1><button id="out" hidden>Chiqish</button></div><div id="msg" role="status"></div>
 <form id="lg"><label>Email<input id="em" type="email" autocomplete="username" required></label>
 <label>Parol<input id="pw" type="password" autocomplete="current-password" required></label><button class="pr">Kirish</button></form>
 <div id="app" hidden>
+<div class="tabs"><button type="button" data-tb="p" aria-pressed="true">Mahsulotlar</button><button type="button" data-tb="o" aria-pressed="false">Buyurtmalar <span id="nb"></span></button></div>
+<div id="tp">
 <div id="eb" class="ed" hidden><span></span><button type="button" id="ec">Bekor qilish</button></div>
 <form id="f"><input type="hidden" id="id">
 <div class="g"><label>Yo'nalish<select id="c"><option value="m">Erkaklar</option><option value="w">Ayollar</option><option value="k">Bolalar</option><option value="wk">Ish poyabzali</option></select></label>
@@ -30,14 +32,19 @@ label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 <label>Rasm (avtomatik 900px, JPG)<input id="im" type="file" accept="image/*"></label><img id="pv" alt="" hidden>
 <label style="display:flex;gap:8px;align-items:center"><input id="ac" type="checkbox" checked style="width:auto">Saytda ko'rinsin</label>
 <div class="top"><button class="pr">Saqlash</button><button type="button" id="cl">Tozalash</button></div></form>
-<div id="ls"></div></div></div>
+<div id="ls"></div></div>
+<div id="to" hidden></div></div></div>
 <script>
 var URL_="https://bqweaxsomfxpkqzsxqdk.supabase.co",KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz"; // Supabase > Project Settings > API
 var sb=supabase.createClient(URL_,KEY),$=function(i){return document.getElementById(i)},ITEMS=[];
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
 function say(t){$("msg").textContent=t||""}
 function img(p){return p?URL_+"/storage/v1/object/public/products/"+p:""}
-async function show(){var s=(await sb.auth.getSession()).data.session;$("lg").hidden=!!s;$("app").hidden=!s;$("out").hidden=!s;if(s)load()}
+async function show(){var s=(await sb.auth.getSession()).data.session;if(s){var a=await sb.from("admins").select("user_id").maybeSingle();if(!a.data){say("Bu akkaunt admin emas");await sb.auth.signOut();s=null}}$("lg").hidden=!!s;$("app").hidden=!s;$("out").hidden=!s;if(s){load();loadO()}}
+var SL={new:"Yangi",confirmed:"Tasdiqlandi",shipped:"Yo'lda",delivered:"Yetkazildi",cancelled:"Bekor qilindi"};
+async function loadO(){var r=await sb.from("orders").select("*").order("created_at",{ascending:false});if(r.error)return say(r.error.message);var a=r.data;$("nb").textContent=a.filter(function(o){return o.status==="new"}).length||"";$("to").innerHTML=a.map(function(o){return '<div class="oc2" data-o="'+o.id+'"><div><b>'+esc(o.name||"")+'</b> \u00b7 <a href="tel:'+esc(o.phone||"")+'">'+esc(o.phone||"")+'</a><br><small>'+new Date(o.created_at).toLocaleString("uz-UZ")+' \u00b7 '+esc(o.region||"")+', '+esc(o.address||"")+'</small></div><div>'+(o.items||[]).map(function(x){return esc(x.name)+' \u00d7 '+esc(x.qty)+(x.size?' ('+esc(x.size)+')':'')}).join('<br>')+(o.note?'<br><small>'+esc(o.note)+'</small>':'')+'</div><div class="g2"><select data-s>'+Object.keys(SL).map(function(k){return '<option value="'+k+'"'+(k===o.status?' selected':'')+'>'+SL[k]+'</option>'}).join('')+'</select><input data-t placeholder="Trek raqami" value="'+esc(o.track||"")+'"></div></div>'}).join("")||"Hali buyurtma yo'q."}
+$("to").onchange=async function(e){var row=e.target.closest("[data-o]");if(!row)return;var u={};if(e.target.dataset.s!==undefined)u.status=e.target.value;if(e.target.dataset.t!==undefined)u.track=e.target.value||null;var q=await sb.from("orders").update(u).eq("id",row.dataset.o);say(q.error?q.error.message:"Saqlandi \u2713");setTimeout(function(){say("")},2000);loadO()};
+document.querySelectorAll("[data-tb]").forEach(function(b){b.onclick=function(){var o=b.dataset.tb==="o";$("tp").hidden=o;$("to").hidden=!o;document.querySelectorAll("[data-tb]").forEach(function(x){x.setAttribute("aria-pressed",x===b)})}});
 async function load(){var r=await sb.from("products").select("*").order("sort").order("created_at",{ascending:false});if(r.error)return say(r.error.message);ITEMS=r.data;
 var CN={m:"Erkaklar",w:"Ayollar",k:"Bolalar",wk:"Ish poyabzali"};
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
