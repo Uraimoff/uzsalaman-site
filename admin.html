@@ -34,6 +34,7 @@ label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 <script>
 var URL_="https://bqweaxsomfxpkqzsxqdk.supabase.co",KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz"; // Supabase > Project Settings > API
 var sb=supabase.createClient(URL_,KEY),$=function(i){return document.getElementById(i)},ITEMS=[];
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
 function say(t){$("msg").textContent=t||""}
 function img(p){return p?URL_+"/storage/v1/object/public/products/"+p:""}
 async function show(){var s=(await sb.auth.getSession()).data.session;$("lg").hidden=!!s;$("app").hidden=!s;$("out").hidden=!s;if(s)load()}
