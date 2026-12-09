@@ -50,6 +50,15 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 @media (min-width:821px){.bar{display:none}body{padding-bottom:0}}
 @media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:32px}.art{order:-1;aspect-ratio:16/10}.tel{display:none}.ws{grid-template-columns:1fr;padding:26px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;list-style:none;padding:0;margin:0;counter-reset:n}
+.steps li{counter-increment:n;background:var(--s);border-radius:16px;padding:20px}
+.steps li::before{content:counter(n);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:14px;margin-bottom:12px}
+.steps b{display:block;font-size:17px}.steps span{color:var(--mute);font-size:15px}
+.wk{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--s);border-radius:24px;padding:34px}
+.wk p{color:var(--mute);margin:8px 0 18px;max-width:30em}.wk .art{aspect-ratio:16/10;background:var(--bg);border-radius:16px}.wk .art svg{width:60%}
+.regs{display:flex;flex-wrap:wrap;gap:8px}.regs span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:700;cursor:pointer;font-size:17px}details p{color:var(--mute);margin:10px 0 0;max-width:42em}
+@media (max-width:820px){.wk{grid-template-columns:1fr;padding:24px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="sh" viewBox="0 0 120 70"><path d="M6 52c0-10 4-14 12-17l16-22c2-3 6-3 8 0l4 8c6 8 18 10 30 14 14 4 38 5 38 17v6H6z" fill="currentColor" opacity=".12"/><path d="M6 52c0-10 4-14 12-17l16-22c2-3 6-3 8 0l4 8c6 8 18 10 30 14 14 4 38 5 38 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M4 58h112" stroke="#ff5a1f" stroke-width="6" stroke-linecap="round"/></symbol></svg>
 <header><div class="w"><a class="logo" href="#top">Uz<i>salaman</i></a>
@@ -68,6 +77,19 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 <div><b data-i="t2"></b><span data-i="t2d"></span></div>
 <div><b data-i="t3"></b><span data-i="t3d"></span></div></div></section>
 
+<section><h2 data-i="hwT"></h2><ol class="steps">
+<li><b data-i="s1"></b><span data-i="s1d"></span></li><li><b data-i="s2"></b><span data-i="s2d"></span></li><li><b data-i="s3"></b><span data-i="s3d"></span></li></ol></section>
+
+<section><div class="wk"><div><h2 data-i="wkT"></h2><p data-i="wkD"></p><a class="btn tg" data-i="wsB" href="#"></a></div><div class="art"><svg viewBox="0 0 120 70"><use href="#sh"/></svg></div></div></section>
+
+<section><h2 data-i="dvT"></h2><p style="color:var(--mute);margin:-8px 0 18px" data-i="dvD"></p><div class="regs" id="regs"></div></section>
+
+<section><h2 data-i="fqT"></h2>
+<details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+<details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+<details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+<details><summary data-i="q4"></summary><p data-i="a4"></p></details></section>
+
 <section><div class="ws"><div><h2 data-i="wsT"></h2><p data-i="wsD"></p></div><a class="btn tg" style="background:var(--bg);color:var(--ink)" data-i="wsB" href="#"></a></div></section>
 
 <section id="aloqa"><h2 data-i="ctT"></h2><div class="ct">
@@ -78,17 +100,17 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 <footer><div class="w">© Uzsalaman AJ, Farg'ona</div></footer>
 <div class="bar"><div class="row"><a class="btn o" href="tel:+998732445511" data-i="call"></a><a class="btn tg" href="#" data-i="order"></a></div></div>
 <script>
-var BOT="uzsalaman_bot",SB_URL="https://bqweaxsomfxpkqzsxqdk.supabase.co",SB_KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz",PR=[]; // BotFather'dagi bot username
+var BOT="",SB_URL="https://bqweaxsomfxpkqzsxqdk.supabase.co",SB_KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz",PR=[]; // BotFather'dagi bot username
 var D={
 uz:{h1:"Farg'onada tikilgan poyabzal",lead:"Erkaklar, ayollar, bolalar va ish poyabzali. Dona yoki ulgurji, butun O'zbekistonga yetkazamiz.",order:"Telegramda buyurtma",cat:"Katalog",catT:"Katalog",all:"Hammasi",m:"Erkaklar",w:"Ayollar",k:"Bolalar",wk:"Ish poyabzali",cur:"so'm",ask:"Narxini so'rash",sz:"O'lchamlar so'rov bo'yicha",
 t1:"1994-yildan",t1d:"O'zbekiston–Germaniya qo'shma korxonasi",t2:"Butun respublika",t2d:"Barcha viloyatlarga yetkazib beramiz",t3:"Dona va ulgurji",t3d:"Do'kon va korxonalar uchun alohida narx",
-wsT:"Ulgurji narx kerakmi?",wsD:"Do'kon, diler yoki ish kiyimi xaridori uchun.",wsB:"Narx so'rash",ctT:"Aloqa",ph:"Telefon",ad:"Manzil",adv:"Farg'ona sh., B.Marg'iloniy ko'chasi, 62",call:"Qo'ng'iroq"},
+hwT:"Qanday buyurtma qilinadi",s1:"Yo'nalishni tanlang",s1d:"Erkaklar, ayollar, bolalar yoki ish poyabzali.",s2:"Biz bilan bog'laning",s2d:"Qo'ng'iroq qiling yoki Telegramda yozing, o'lcham va sonni ayting.",s3:"Yetkazib beramiz",s3d:"Narx va muddat tasdiqlangach, buyurtma manzilingizga jo'natiladi.",wkT:"Ish poyabzali korxonalar uchun",wkD:"Ishlab chiqarish, qurilish va boshqa soha xodimlari uchun pishiq botinkalar. Katta partiyalar shartnoma asosida.",dvT:"Yetkazish hududlari",dvD:"Barcha viloyatlarga jo'natamiz.",regs:["Toshkent","Samarqand","Buxoro","Andijon","Namangan","Farg'ona","Qashqadaryo","Surxondaryo","Xorazm","Navoiy","Jizzax","Sirdaryo","Qoraqalpog'iston"],fqT:"Ko'p so'raladigan savollar",q1:"Dona buyurtma qilsam bo'ladimi?",a1:"Ha, dona ham, ulgurji ham qabul qilinadi.",q2:"O'lchamni qanday tanlayman?",a2:"Oyoq uzunligini santimetrda ayting, menejer mos o'lchamni tanlab beradi.",q3:"Narxlarni qayerdan bilaman?",a3:"Narx modelga va miqdorga bog'liq. Qo'ng'iroq qiling yoki Telegramda so'rang.",q4:"Qayerda ishlab chiqariladi?",a4:"Farg'ona shahridagi o'z zavodimizda, 1994-yildan beri.",wsT:"Ulgurji narx kerakmi?",wsD:"Do'kon, diler yoki ish kiyimi xaridori uchun.",wsB:"Narx so'rash",ctT:"Aloqa",ph:"Telefon",ad:"Manzil",adv:"Farg'ona sh., B.Marg'iloniy ko'chasi, 62",call:"Qo'ng'iroq"},
 ru:{h1:"Обувь, сшитая в Фергане",lead:"Мужская, женская, детская и рабочая обувь. Поштучно и оптом, доставка по всему Узбекистану.",order:"Заказать в Telegram",cat:"Каталог",catT:"Каталог",all:"Все",m:"Мужская",w:"Женская",k:"Детская",wk:"Рабочая",cur:"сум",ask:"Узнать цену",sz:"Размеры по запросу",
 t1:"С 1994 года",t1d:"Узбекско-германское совместное предприятие",t2:"Вся республика",t2d:"Доставляем во все области",t3:"Розница и опт",t3d:"Особые цены для магазинов и компаний",
-wsT:"Нужна оптовая цена?",wsD:"Для магазинов, дилеров и закупщиков спецодежды.",wsB:"Запросить цену",ctT:"Контакты",ph:"Телефон",ad:"Адрес",adv:"г. Фергана, ул. Б. Маргилоний, 62",call:"Позвонить"},
+hwT:"Как заказать",s1:"Выберите категорию",s1d:"Мужская, женская, детская или рабочая обувь.",s2:"Свяжитесь с нами",s2d:"Позвоните или напишите в Telegram, назовите размер и количество.",s3:"Доставим",s3d:"После подтверждения цены и срока заказ отправляется по вашему адресу.",wkT:"Рабочая обувь для предприятий",wkD:"Прочные ботинки для производства, стройки и других отраслей. Крупные партии по договору.",dvT:"Регионы доставки",dvD:"Отправляем во все области.",regs:["Ташкент","Самарканд","Бухара","Андижан","Наманган","Фергана","Кашкадарья","Сурхандарья","Хорезм","Навои","Джизак","Сырдарья","Каракалпакстан"],fqT:"Частые вопросы",q1:"Можно заказать одну пару?",a1:"Да, принимаем и розницу, и опт.",q2:"Как выбрать размер?",a2:"Назовите длину стопы в сантиметрах, менеджер подберёт размер.",q3:"Где узнать цены?",a3:"Цена зависит от модели и количества. Позвоните или спросите в Telegram.",q4:"Где производится?",a4:"На нашем заводе в Фергане, с 1994 года.",wsT:"Нужна оптовая цена?",wsD:"Для магазинов, дилеров и закупщиков спецодежды.",wsB:"Запросить цену",ctT:"Контакты",ph:"Телефон",ad:"Адрес",adv:"г. Фергана, ул. Б. Маргилоний, 62",call:"Позвонить"},
 en:{h1:"Footwear made in Fergana",lead:"Men's, women's, kids' and work footwear. Retail or wholesale, delivered across Uzbekistan.",order:"Order on Telegram",cat:"Catalog",catT:"Catalog",all:"All",m:"Men",w:"Women",k:"Kids",wk:"Work boots",cur:"UZS",ask:"Ask for price",sz:"Sizes on request",
 t1:"Since 1994",t1d:"Uzbek–German joint venture",t2:"Nationwide",t2d:"Delivery to every region",t3:"Retail & wholesale",t3d:"Special pricing for shops and companies",
-wsT:"Need wholesale pricing?",wsD:"For shops, dealers and workwear buyers.",wsB:"Get a quote",ctT:"Contact",ph:"Phone",ad:"Address",adv:"62 B. Marginoniy St, Fergana",call:"Call"}};
+hwT:"How to order",s1:"Pick a category",s1d:"Men, women, kids or work boots.",s2:"Contact us",s2d:"Call or message on Telegram with your size and quantity.",s3:"We deliver",s3d:"Once price and timing are confirmed, your order is shipped to your address.",wkT:"Work boots for companies",wkD:"Durable boots for factories, construction and other industries. Large batches by contract.",dvT:"Delivery regions",dvD:"We ship to every region.",regs:["Tashkent","Samarkand","Bukhara","Andijan","Namangan","Fergana","Kashkadarya","Surkhandarya","Khorezm","Navoi","Jizzakh","Syrdarya","Karakalpakstan"],fqT:"FAQ",q1:"Can I order a single pair?",a1:"Yes, we take both retail and wholesale orders.",q2:"How do I pick a size?",a2:"Tell us your foot length in cm and our manager will choose the size.",q3:"Where can I see prices?",a3:"Price depends on model and quantity. Call us or ask on Telegram.",q4:"Where is it made?",a4:"At our own factory in Fergana, since 1994.",wsT:"Need wholesale pricing?",wsD:"For shops, dealers and workwear buyers.",wsB:"Get a quote",ctT:"Contact",ph:"Phone",ad:"Address",adv:"62 B. Marginoniy St, Fergana",call:"Call"}};
 var P=[["m","uz-m"],["w","uz-w"],["k","uz-k"],["wk","uz-wk"]];
 var L=(function(){try{var s=localStorage.getItem("l");if(s&&D[s])return s}catch(e){}return "uz"})();
 var F="all";
@@ -104,7 +126,8 @@ it.filter(function(x){return F==="all"||F===x.category}).forEach(function(x){var
 var im=x.image_path?'<img loading="lazy" alt="" src="'+SB_URL+"/storage/v1/object/public/products/"+encodeURIComponent(x.image_path)+'">':'<svg viewBox="0 0 120 70"><use href="#sh"/></svg>';
 var nm=x["name_"+L]||x.name_uz,pr=x.price?Number(x.price).toLocaleString("ru-RU")+" "+t("cur"):t("sz");
 d.innerHTML='<div class="im">'+im+'</div><div class="t"><b></b><span>'+pr+'</span><a class="tg" href="#">'+t("ask")+" →</a></div>";d.querySelector("b").textContent=nm;g.appendChild(d)});
-document.querySelectorAll(".tg").forEach(function(a){a.href="https://t.me/"+BOT+"?start=order";a.target="_blank";a.rel="noopener"})}
+var rg=document.getElementById("regs");rg.innerHTML="";t("regs").forEach(function(n){var e=document.createElement("span");e.textContent=n;rg.appendChild(e)});
+document.querySelectorAll(".tg").forEach(function(a){if(BOT){a.href="https://t.me/"+BOT+"?start=order";a.target="_blank";a.rel="noopener"}else{a.href="tel:+998732445511";a.removeAttribute("target");if(a.closest(".bar")){a.style.display="none"}else if(a.classList.contains("btn")){a.textContent=t("call")}else{a.textContent=t("ask")+" →"}}})}
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){L=b.dataset.l;try{localStorage.setItem("l",L)}catch(e){}render()}});
 render();
 if(SB_URL)fetch(SB_URL+"/rest/v1/products?select=*&active=eq.true&order=sort.asc,created_at.desc",{headers:{apikey:SB_KEY}}).then(function(r){return r.json()}).then(function(d){if(Array.isArray(d)&&d.length){PR=d;render()}}).catch(function(){});
