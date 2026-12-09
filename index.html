@@ -32,6 +32,7 @@ h1{font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:-.04em;font-we
 .chips button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;padding:10px 18px;border-radius:99px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 h2{font-size:clamp(24px,3.6vw,34px);letter-spacing:-.03em;margin:0 0 20px;line-height:1.15}
+@media (max-width:560px){.grid{grid-template-columns:1fr 1fr!important;gap:10px!important}.grid .t{padding:10px!important}.grid .t b{font-size:14px!important;line-height:1.25}.grid .t span{font-size:13px!important}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .p{background:var(--s);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .p .im{aspect-ratio:1;display:grid;place-items:center;color:var(--mute)}.p .im svg{width:64%}
@@ -122,7 +123,7 @@ dialog .ph-in input{border:0;background:transparent;border-radius:0;letter-spaci
 <div class="bar"><div class="row"><a class="btn o" href="tel:+998907774777" data-i="call"></a><a class="btn tg" href="#" data-i="order"></a></div></div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
-var BOT="uzsalaman_shop_bot",SB_URL="https://bqweaxsomfxpkqzsxqdk.supabase.co",SB_KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz",PR=[]; // BotFather'dagi bot username
+var BOT="",ADM="tg://user?id=1407681513",SB_URL="https://bqweaxsomfxpkqzsxqdk.supabase.co",SB_KEY="sb_publishable_1anA9e32Pc7B61OYdn0IdA_1J_HbFVz",PR=[]; // BotFather'dagi bot username
 var D={
 uz:{h1:"Farg'onada tikilgan poyabzal",lead:"Erkaklar, ayollar, bolalar va ish poyabzali. Dona yoki ulgurji, butun O'zbekistonga yetkazamiz.",order:"Telegramda buyurtma",cat:"Katalog",catT:"Katalog",all:"Hammasi",m:"Erkaklar",w:"Ayollar",k:"Bolalar",wk:"Ish poyabzali",cur:"so'm",ask:"Narxini so'rash",sz:"O'lchamlar so'rov bo'yicha",
 t1:"1995-yildan",t1d:"O'zbekiston–Germaniya qo'shma korxonasi",t2:"Yiliga 250 000 juft",t2d:"Ishlab chiqarish quvvati",t3:"Tabiiy charm",t3d:"DOW Europe poliuretan tagcharm",t4:"ISO 9001",t4d:"2019-yilda sertifikatlangan",
@@ -149,12 +150,12 @@ var im=x.image_path?'<img loading="lazy" alt="" src="'+SB_URL+"/storage/v1/objec
 var nm=x["name_"+L]||x.name_uz,pr=x.price?Number(x.price).toLocaleString("ru-RU")+" "+t("cur"):t("sz");
 d.innerHTML='<div class="im">'+im+'</div><div class="t"><b></b><span>'+pr+'</span><a class="tg" href="#">'+t("ask")+" →</a></div>";d.querySelector("b").textContent=nm;if(ORDERS&&x.id){var ob=d.querySelector(".tg");ob.className="ob";ob.textContent=t("ord")+" →";ob.onclick=function(e){e.preventDefault();openOrder(x)}}g.appendChild(d)});upd();
 var rg=document.getElementById("regs");rg.innerHTML="";t("regs").forEach(function(n){var e=document.createElement("span");e.textContent=n;rg.appendChild(e)});
-document.querySelectorAll(".tg").forEach(function(a){if(BOT){a.href="https://t.me/"+BOT+"?start=order";a.target="_blank";a.rel="noopener"}else{a.href="tel:+998907774777";a.removeAttribute("target");if(a.closest(".bar")){a.style.display="none";var cb=document.querySelector(".bar a[href^=tel]");if(cb)cb.classList.remove("o")}else if(a.classList.contains("btn")){a.textContent=t("call")}else{a.textContent=t("ask")+" →"}}})}
+document.querySelectorAll(".tg").forEach(function(a){if(MINI&&a.dataset.i==="order"){a.style.display="none";return}if(ADM){a.href=ADM;a.removeAttribute("target")}else{a.href="tel:+998907774777";a.removeAttribute("target");if(a.closest(".bar")){a.style.display="none";var cb=document.querySelector(".bar a[href^=tel]");if(cb)cb.classList.remove("o")}else if(a.classList.contains("btn")){a.textContent=t("call")}else{a.textContent=t("ask")+" →"}}})}
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){L=b.dataset.l;try{localStorage.setItem("l",L)}catch(e){}render()}});
 render();
 if(SB_URL)fetch(SB_URL+"/rest/v1/products?select=*&active=eq.true&order=sort.asc,created_at.desc",{headers:{apikey:SB_KEY}}).then(function(r){return r.json()}).then(function(d){if(Array.isArray(d)&&d.length){PR=d;render()}}).catch(function(){});
 
-var MINI=false,ORDERS=false,SBC=null,USER=null,dlg=document.getElementById("dlg");
+var MINI=!!(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData),ORDERS=false,SBC=null,USER=null,dlg=document.getElementById("dlg");
 Object.assign(D.uz,{login:"Kirish",reg:"Ro'yxatdan o'tish",em:"Email",pw:"Parol (kamida 6 belgi)",nm:"Ism",ph2:"Telefon",out:"Chiqish",myo:"Mening buyurtmalarim",noo:"Hozircha buyurtma yo'q.",go:"Kirish",mk:"Hisob yaratish",hv:"Hisobingiz bormi?",nv:"Hisobingiz yo'qmi?",bad:"Email yoki parol noto'g'ri",err:"Xatolik, qayta urinib ko'ring",st:{new:"Qabul qilindi",confirmed:"Tasdiqlandi",shipped:"Yo'lda",delivered:"Yetkazildi",cancelled:"Bekor qilindi"},trk:"Trek raqami",ord:"Buyurtma berish",qty:"Soni (juft)",size:"O'lcham",reg2:"Viloyat",adr:"Manzil",note:"Izoh",send:"Yuborish",sent:"Buyurtma qabul qilindi. Tez orada bog'lanamiz.",close:"Yopish"});
 Object.assign(D.ru,{login:"Войти",reg:"Регистрация",em:"Email",pw:"Пароль (мин. 6 символов)",nm:"Имя",ph2:"Телефон",out:"Выйти",myo:"Мои заказы",noo:"Заказов пока нет.",go:"Войти",mk:"Создать аккаунт",hv:"Уже есть аккаунт?",nv:"Нет аккаунта?",bad:"Неверный email или пароль",err:"Ошибка, попробуйте ещё раз",st:{new:"Принят",confirmed:"Подтверждён",shipped:"В пути",delivered:"Доставлен",cancelled:"Отменён"},trk:"Трек-номер",ord:"Заказать",qty:"Количество (пар)",size:"Размер",reg2:"Область",adr:"Адрес",note:"Комментарий",send:"Отправить",sent:"Заказ принят. Скоро свяжемся.",close:"Закрыть"});
 Object.assign(D.en,{login:"Sign in",reg:"Sign up",em:"Email",pw:"Password (min 6 chars)",nm:"Name",ph2:"Phone",out:"Sign out",myo:"My orders",noo:"No orders yet.",go:"Sign in",mk:"Create account",hv:"Have an account?",nv:"No account?",bad:"Wrong email or password",err:"Something went wrong, try again",st:{new:"Received",confirmed:"Confirmed",shipped:"On the way",delivered:"Delivered",cancelled:"Cancelled"},trk:"Tracking number",ord:"Order",qty:"Quantity (pairs)",size:"Size",reg2:"Region",adr:"Address",note:"Note",send:"Send",sent:"Order received. We will contact you soon.",close:"Close"});
