@@ -48,7 +48,7 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bar);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
 .bar .row{max-width:520px;margin:0 auto;flex-wrap:nowrap}.bar .btn{flex:1;padding:13px 10px;font-size:15px}
 @media (min-width:821px){.bar{display:none}body{padding-bottom:0}}
-@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:32px}.art{order:-1;aspect-ratio:16/10}.tel{display:none}.ws{grid-template-columns:1fr;padding:26px}}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-top:28px}.hero .art{display:none}.lang button{padding:11px 14px;font-size:14px}.chips button{padding:12px 18px}.tel{display:none}.ws{grid-template-columns:1fr;padding:26px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;list-style:none;padding:0;margin:0;counter-reset:n}
 .steps li{counter-increment:n;background:var(--s);border-radius:16px;padding:20px}
@@ -127,7 +127,7 @@ var im=x.image_path?'<img loading="lazy" alt="" src="'+SB_URL+"/storage/v1/objec
 var nm=x["name_"+L]||x.name_uz,pr=x.price?Number(x.price).toLocaleString("ru-RU")+" "+t("cur"):t("sz");
 d.innerHTML='<div class="im">'+im+'</div><div class="t"><b></b><span>'+pr+'</span><a class="tg" href="#">'+t("ask")+" →</a></div>";d.querySelector("b").textContent=nm;g.appendChild(d)});
 var rg=document.getElementById("regs");rg.innerHTML="";t("regs").forEach(function(n){var e=document.createElement("span");e.textContent=n;rg.appendChild(e)});
-document.querySelectorAll(".tg").forEach(function(a){if(BOT){a.href="https://t.me/"+BOT+"?start=order";a.target="_blank";a.rel="noopener"}else{a.href="tel:+998732445511";a.removeAttribute("target");if(a.closest(".bar")){a.style.display="none"}else if(a.classList.contains("btn")){a.textContent=t("call")}else{a.textContent=t("ask")+" →"}}})}
+document.querySelectorAll(".tg").forEach(function(a){if(BOT){a.href="https://t.me/"+BOT+"?start=order";a.target="_blank";a.rel="noopener"}else{a.href="tel:+998732445511";a.removeAttribute("target");if(a.closest(".bar")){a.style.display="none";var cb=document.querySelector(".bar a[href^=tel]");if(cb)cb.classList.remove("o")}else if(a.classList.contains("btn")){a.textContent=t("call")}else{a.textContent=t("ask")+" →"}}})}
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){L=b.dataset.l;try{localStorage.setItem("l",L)}catch(e){}render()}});
 render();
 if(SB_URL)fetch(SB_URL+"/rest/v1/products?select=*&active=eq.true&order=sort.asc,created_at.desc",{headers:{apikey:SB_KEY}}).then(function(r){return r.json()}).then(function(d){if(Array.isArray(d)&&d.length){PR=d;render()}}).catch(function(){});
