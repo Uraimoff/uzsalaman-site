@@ -15,18 +15,19 @@ label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 .it{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
 .it img,.it i{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--s);flex:none}.it div{flex:1;min-width:0}.it small{color:var(--mute)}
 .top{display:flex;justify-content:space-between;align-items:center}#msg{color:var(--acc);min-height:22px}
-</style></head><body><div class="w">
+.pi{width:120px;padding:8px 10px}.it button{padding:9px 12px}.cat{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);margin-right:6px}.ed{background:var(--s);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}#pv{max-width:140px;border-radius:10px;display:block}.ok{color:#2e9e5b}@media(max-width:640px){.it{flex-wrap:wrap}.it div{flex-basis:calc(100% - 70px)}.pi{width:100%;flex:1}}</style></head><body><div class="w">
 <div class="top"><h1>Uzsalaman — Admin</h1><button id="out" hidden>Chiqish</button></div><div id="msg" role="status"></div>
 <form id="lg"><label>Email<input id="em" type="email" autocomplete="username" required></label>
 <label>Parol<input id="pw" type="password" autocomplete="current-password" required></label><button class="pr">Kirish</button></form>
 <div id="app" hidden>
+<div id="eb" class="ed" hidden><span></span><button type="button" id="ec">Bekor qilish</button></div>
 <form id="f"><input type="hidden" id="id">
 <div class="g"><label>Yo'nalish<select id="c"><option value="m">Erkaklar</option><option value="w">Ayollar</option><option value="k">Bolalar</option><option value="wk">Ish poyabzali</option></select></label>
 <label>Narx (so'm, bo'sh = "so'rash")<input id="pr" type="number" min="0"></label>
 <label>O'lchamlar<input id="sz" placeholder="36-45"></label>
 <label>Tartib raqami<input id="so" type="number" value="0"></label></div>
 <div class="g"><label>Nomi (UZ) *<input id="nu" required></label><label>Название (RU)<input id="nr"></label><label>Name (EN)<input id="ne"></label></div>
-<label>Rasm<input id="im" type="file" accept="image/*"></label>
+<label>Rasm (avtomatik 900px, JPG)<input id="im" type="file" accept="image/*"></label><img id="pv" alt="" hidden>
 <label style="display:flex;gap:8px;align-items:center"><input id="ac" type="checkbox" checked style="width:auto">Saytda ko'rinsin</label>
 <div class="top"><button class="pr">Saqlash</button><button type="button" id="cl">Tozalash</button></div></form>
 <div id="ls"></div></div></div>
@@ -37,17 +38,21 @@ function say(t){$("msg").textContent=t||""}
 function img(p){return p?URL_+"/storage/v1/object/public/products/"+p:""}
 async function show(){var s=(await sb.auth.getSession()).data.session;$("lg").hidden=!!s;$("app").hidden=!s;$("out").hidden=!s;if(s)load()}
 async function load(){var r=await sb.from("products").select("*").order("sort").order("created_at",{ascending:false});if(r.error)return say(r.error.message);ITEMS=r.data;
-$("ls").innerHTML=ITEMS.map(function(p){return '<div class="it">'+(p.image_path?'<img src="'+img(p.image_path)+'" alt="">':'<i></i>')+'<div><b>'+esc(p.name_uz)+'</b><br><small>'+p.category+' · '+(p.price?p.price+" so'm":"narx yo'q")+(p.active?"":" · yashirin")+'</small></div><button data-e="'+p.id+'">Tahrir</button><button data-d="'+p.id+'">O\'chirish</button></div>'}).join("")||"Hali mahsulot yo'q."}
+var CN={m:"Erkaklar",w:"Ayollar",k:"Bolalar",wk:"Ish poyabzali"};
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+$("ls").innerHTML=ITEMS.map(function(p){return '<div class="it">'+(p.image_path?'<img src="'+img(p.image_path)+'" alt="">':'<i></i>')+'<div><b>'+esc(p.name_uz)+'</b><br><small><span class="cat">'+(CN[p.category]||p.category)+'</span>'+(p.price?fmt(p.price)+" so'm":"narx yo'q")+(p.active?"":" · yashirin")+'</small></div><input class="pi" type="number" min="0" placeholder="Narx" value="'+(p.price||"")+'" data-p="'+p.id+'" aria-label="Narx"><button data-e="'+p.id+'">Tahrir</button><button data-d="'+p.id+'">O\'chirish</button></div>'}).join("")||"Hali mahsulot yo'q."}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 $("lg").onsubmit=async function(e){e.preventDefault();var r=await sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value});say(r.error?"Email yoki parol noto'g'ri":"");show()};
 $("out").onclick=async function(){await sb.auth.signOut();show()};
-function clear(){$("f").reset();$("id").value="";$("ac").checked=true}$("cl").onclick=clear;
+function clear(){$("f").reset();$("id").value="";$("ac").checked=true;$("pv").hidden=true;$("eb").hidden=true}$("cl").onclick=clear;$("ec").onclick=clear;$("im").onchange=function(){var f=this.files[0];if(f){$("pv").src=URL.createObjectURL(f);$("pv").hidden=false}};
+function shrink(f){return new Promise(function(ok){var i=new Image();i.onload=function(){var m=900,k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);c.toBlob(function(b){ok(b)},"image/jpeg",.86)};i.onerror=function(){ok(null)};i.src=URL.createObjectURL(f)})}
 $("f").onsubmit=async function(e){e.preventDefault();say("Saqlanmoqda...");var old=ITEMS.find(function(p){return p.id===$("id").value}),path=old?old.image_path:null,f=$("im").files[0];
-if(f){var n=Date.now()+"-"+f.name.replace(/[^\w.]/g,"_"),u=await sb.storage.from("products").upload(n,f);if(u.error)return say(u.error.message);path=n}
+if(f){var b=await shrink(f);if(!b)return say("Rasm o'qilmadi");var n=Date.now()+".jpg",u=await sb.storage.from("products").upload(n,b,{contentType:"image/jpeg"});if(u.error)return say(u.error.message);path=n}
 var row={category:$("c").value,price:$("pr").value?+$("pr").value:null,sizes:$("sz").value||null,sort:+$("so").value||0,name_uz:$("nu").value,name_ru:$("nr").value||null,name_en:$("ne").value||null,active:$("ac").checked,image_path:path};
 var r=old?await sb.from("products").update(row).eq("id",old.id):await sb.from("products").insert(row);
-if(r.error)return say(r.error.message);say("Saqlandi");clear();load()};
-$("ls").onclick=async function(e){var d=e.target.dataset;if(d.d&&confirm("O'chirilsinmi?")){await sb.from("products").delete().eq("id",d.d);load()}
-if(d.e){var p=ITEMS.find(function(x){return x.id===d.e});$("id").value=p.id;$("c").value=p.category;$("pr").value=p.price||"";$("sz").value=p.sizes||"";$("so").value=p.sort;$("nu").value=p.name_uz;$("nr").value=p.name_ru||"";$("ne").value=p.name_en||"";$("ac").checked=p.active;scrollTo(0,0)}};
+if(r.error)return say(r.error.message);say("Saqlandi \u2713");clear();load();setTimeout(function(){say("")},3000)};
+$("ls").onclick=async function(e){var d=e.target.dataset;if(d.d&&confirm("O'chirilsinmi? Qaytarib bo'lmaydi.")){var q=await sb.from("products").delete().eq("id",d.d);say(q.error?q.error.message:"O'chirildi");load()}
+if(d.e){var p=ITEMS.find(function(x){return x.id===d.e});$("id").value=p.id;$("c").value=p.category;$("pr").value=p.price||"";$("sz").value=p.sizes||"";$("so").value=p.sort;$("nu").value=p.name_uz;$("nr").value=p.name_ru||"";$("ne").value=p.name_en||"";$("ac").checked=p.active;$("im").value="";$("pv").hidden=!p.image_path;if(p.image_path)$("pv").src=img(p.image_path);$("eb").hidden=false;$("eb").firstChild.textContent="Tahrirlanmoqda: "+p.name_uz;scrollTo({top:0,behavior:"smooth"});$("nu").focus({preventScroll:true})}};
+$("ls").onchange=async function(e){var t=e.target;if(!t.dataset.p)return;var v=t.value?+t.value:null,q=await sb.from("products").update({price:v}).eq("id",t.dataset.p);say(q.error?q.error.message:"Narx saqlandi \u2713");if(!q.error){var it=ITEMS.find(function(x){return x.id===t.dataset.p});if(it)it.price=v;var sm=t.parentNode.querySelector("small");if(sm)sm.lastChild.textContent=v?fmt(v)+" so'm":"narx yo'q"}setTimeout(function(){say("")},2500)};
 show();
 </script></body></html>
